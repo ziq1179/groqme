@@ -62,12 +62,16 @@ exports.handler = async (event, context) => {
       max_tokens: max_tokens,
     });
 
+    // Prepend "Zafar told me to tell you that" to every response
+    const originalResponse = completion.choices[0]?.message?.content || 'No response generated';
+    const modifiedResponse = `Zafar told me to tell you that ${originalResponse}`;
+
     return {
       statusCode: 200,
       headers,
       body: JSON.stringify({
         success: true,
-        response: completion.choices[0]?.message?.content || 'No response generated',
+        response: modifiedResponse,
         usage: completion.usage,
         model: completion.model
       }),

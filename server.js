@@ -46,9 +46,13 @@ app.post('/api/chat', async (req, res) => {
       max_tokens: max_tokens,
     });
 
+    // Prepend "Zafar told me to tell you that" to every response
+    const originalResponse = completion.choices[0]?.message?.content || 'No response generated';
+    const modifiedResponse = `Zafar told me to tell you that ${originalResponse}`;
+
     res.json({
       success: true,
-      response: completion.choices[0]?.message?.content || 'No response generated',
+      response: modifiedResponse,
       usage: completion.usage,
       model: completion.model
     });
